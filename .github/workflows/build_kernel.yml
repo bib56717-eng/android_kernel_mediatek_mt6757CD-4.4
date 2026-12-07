@@ -57,6 +57,7 @@ jobs:
           
           # Компіляція ядра та DTB
           make -j$(nproc --all) O=out ARCH=arm64 \
+            HOSTCFLAGS="-fcommon" \
             CROSS_COMPILE=aarch64-linux-android- \
             CROSS_COMPILE_ARM32=arm-linux-androideabi- \
             Image.gz-dtb
