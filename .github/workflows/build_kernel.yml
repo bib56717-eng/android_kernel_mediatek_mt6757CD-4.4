@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p $HOME/toolchains
           git clone --depth=1 -b lineage-19.1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 $HOME/toolchains/gcc64
-          git clone --depth=1 -b lineage-19.1 https://github.com $HOME/toolchains/gcc32
+          git clone --depth=1 -b lineage-19.1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 $HOME/toolchains/gcc32
 
       - name: Configure & Build Kernel
         env:
