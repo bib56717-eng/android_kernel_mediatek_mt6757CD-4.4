@@ -33,11 +33,15 @@ LCM_DSI_MODE_CON lcm_dsi_mode;
 #define LCD_DEBUG(fmt, args...)  pr_debug("[KERNEL/LCM]"fmt, ##args)
 #endif
 
+extern LCM_DRIVER hct_ili9881h_dsi_vdo_hd_auo_649_hlt_lcm_drv;
+
 LCM_DRIVER *lcm_driver_list[] = {
 	&td4310_fhd_dsi_vdo_chuangwei_malata_lcm_drv,
+	&hct_ili9881h_dsi_vdo_hd_auo_649_hlt_lcm_drv,
 };
 
 unsigned char lcm_name_list[][128] = {
+	"hct_ili9881h_dsi_vdo_hd_auo_649_hlt",
 #if defined(HX8392A_DSI_CMD)
 	"hx8392a_dsi_cmd",
 #endif
