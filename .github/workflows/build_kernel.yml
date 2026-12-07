@@ -29,12 +29,13 @@ jobs:
             lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev \
             libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush \
             rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python2 python3
+          sudo ln -sf /usr/bin/python2 /usr/bin/python
 
       - name: Setup GCC 4.9 Toolchain
         run: |
           mkdir -p $HOME/toolchains
           git clone --depth=1 -b lineage-19.1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 $HOME/toolchains/gcc64
-          git clone --depth=1 -b lineage-19.1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 $HOME/toolchains/gcc32
+          git clone --depth=1 -b lineage-19.1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 $HOME/toolchains/gcc32
 
       - name: Configure & Build Kernel
         env:
@@ -49,8 +50,9 @@ jobs:
           mkdir -p out
           make O=out ARCH=arm64 $DEFCONFIG
           
-          # Примусово прописуємо наш LCM драйвер у .config
+          # Примусово прописуємо LCM драйвер та вимикаємо PSTORE (якщо не задані адреси)
           ./scripts/config --file out/.config --set-str CONFIG_CUSTOM_KERNEL_LCM "hct_ili9881h_dsi_vdo_hd_auo_649_hlt"
+          ./scripts/config --file out/.config --disable CONFIG_PSTORE
           make O=out ARCH=arm64 olddefconfig
           
           # Компіляція ядра та DTB
